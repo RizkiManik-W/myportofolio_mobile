@@ -32,6 +32,9 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'MyPortfolio',
+        // The DEBUG ribbon covers the top-right AppBar actions (like the
+        // delete button on the experience detail page).
+        debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
             seedColor: Colors.indigo,

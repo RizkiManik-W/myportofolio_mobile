@@ -7,7 +7,7 @@ import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/widgets/project_card.dart';
 
 void main() {
-  testWidgets('Home shows profile information and the five menu cards', (
+  testWidgets('Home shows profile information and the six menu cards', (
     tester,
   ) async {
     await tester.pumpWidget(testApp());
@@ -17,12 +17,17 @@ void main() {
     expect(find.text('Putu Rizki Manik Widiadnyana'), findsOneWidget);
     expect(find.text('PBP B'), findsOneWidget);
     expect(find.byType(InfoCard), findsNWidgets(3));
-    expect(find.byType(ItemCard), findsNWidgets(5));
+    expect(find.byType(ItemCard), findsNWidgets(6));
     expect(find.text('Selamat datang di MyPortfolio Mobile!'), findsOneWidget);
   });
 
   // Tambah Proyek and Logout depend on login; see navigation_form_test.dart.
-  for (final label in ['Lihat Proyek', 'Tambah Pengalaman', 'Lihat Skills']) {
+  for (final label in [
+    'Lihat Proyek',
+    'Lihat Pengalaman',
+    'Tambah Pengalaman',
+    'Lihat Skills',
+  ]) {
     testWidgets('$label shows its own SnackBar message', (tester) async {
       await tester.pumpWidget(testApp());
       await tester.tap(find.text(label));
@@ -45,6 +50,7 @@ void main() {
 
     expect(cardColor('Lihat Proyek'), Colors.blue);
     expect(cardColor('Tambah Proyek'), Colors.green);
+    expect(cardColor('Lihat Pengalaman'), Colors.deepOrange);
     expect(cardColor('Lihat Skills'), Colors.purple);
     expect(cardColor('Logout'), Colors.red);
   });

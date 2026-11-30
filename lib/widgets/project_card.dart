@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
@@ -57,6 +58,7 @@ class ItemCard extends StatelessWidget {
     final Widget? destination = switch (item.name) {
       'Lihat Proyek' => const ProjectListScreen(),
       'Tambah Proyek' => const ProjectFormPage(),
+      'Lihat Pengalaman' => const ExperienceListScreen(),
       'Tambah Pengalaman' => const ExperienceFormPage(),
       _ => null,
     };

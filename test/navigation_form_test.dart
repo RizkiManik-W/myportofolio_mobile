@@ -58,6 +58,7 @@ void main() {
       expect(find.text('Home'), findsOneWidget);
       expect(find.text('View Projects'), findsOneWidget);
       expect(find.text('Add Project'), findsOneWidget);
+      expect(find.text('View Experiences'), findsOneWidget);
       expect(find.text('Add Experience'), findsOneWidget);
     });
 

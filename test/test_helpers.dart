@@ -29,19 +29,48 @@ final sampleProjects = [
   },
 ];
 
+/// Two experiences returned by the fake `GET /api/v1/experiences/`.
+/// Times are at noon UTC, so the date is the same in every time zone.
+final sampleExperiences = [
+  {
+    'id': 'e1',
+    'title': 'Teaching Assistant',
+    'description': 'Helped run the PBP labs every week',
+    'category': 'part-time',
+    'thumbnail': null,
+    'started_at': '2026-02-01T12:00:00Z',
+    'ended_at': null,
+    'star_count': 2,
+  },
+  {
+    'id': 'e2',
+    'title': 'Mobile Intern',
+    'description': 'Built Flutter apps for a startup',
+    'category': 'internship',
+    'thumbnail': 'https://example.com/intern.png',
+    'started_at': '2025-06-01T12:00:00Z',
+    'ended_at': '2025-08-31T12:00:00Z',
+    'star_count': 0,
+  },
+];
+
+/// Answers the public GET endpoints with the sample data.
+http.Response publicData(http.Request request) => http.Response(
+  jsonEncode(
+    request.url.path.startsWith('/api/v1/experiences/')
+        ? sampleExperiences
+        : sampleProjects,
+  ),
+  200,
+  headers: {'content-type': 'application/json'},
+);
+
 /// An [ApiClient] backed by a fake server instead of real Django.
 ApiClient fakeApi({
   Future<http.Response> Function(http.Request request)? handler,
 }) => ApiClient(
   baseUrl: 'http://test.local',
-  client: MockClient(
-    handler ??
-        (request) async => http.Response(
-          jsonEncode(sampleProjects),
-          200,
-          headers: {'content-type': 'application/json'},
-        ),
-  ),
+  client: MockClient(handler ?? (request) async => publicData(request)),
 );
 
 /// The full app wired to a fake server. Pass [token] to start logged in.
@@ -97,6 +126,6 @@ Future<http.Response> Function(http.Request) fakeDjango({
       final body = jsonDecode(request.body) as Map<String, dynamic>;
       return http.Response(jsonEncode({...body, 'id': '99'}), 201);
     }
-    return http.Response(jsonEncode(sampleProjects), 200);
+    return publicData(request);
   };
 }

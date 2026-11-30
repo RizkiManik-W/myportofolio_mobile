@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/models/experience.dart';
 import 'package:myportofolio_mobile/screens/experience_detail_screen.dart';
+import 'package:myportofolio_mobile/screens/experience_form.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
 import 'package:myportofolio_mobile/utils/format.dart';
+import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 import 'package:provider/provider.dart';
 
@@ -38,6 +40,20 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
     }
   }
 
+  /// Opens the form (login first) and reloads when something was saved.
+  Future<void> _openForm() async {
+    final loggedIn = await ensureLoggedIn(context);
+    if (!loggedIn || !mounted) return;
+
+    final saved = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const ExperienceFormPage(openedFromList: true),
+      ),
+    );
+    if (saved ?? false) await _reload();
+  }
+
   Future<void> _openDetail(Experience experience) async {
     await Navigator.push(
       context,
@@ -59,6 +75,11 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
         iconTheme: const IconThemeData(color: Colors.white),
       ),
       drawer: const LeftDrawer(),
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Tambah Pengalaman',
+        onPressed: _openForm,
+        child: const Icon(Icons.add),
+      ),
       body: SafeArea(
         child: FutureBuilder<List<Experience>>(
           future: _experiencesFuture,

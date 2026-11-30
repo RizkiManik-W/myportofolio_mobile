@@ -47,8 +47,8 @@ class ItemCard extends StatelessWidget {
 
     _showMessage(context, 'Kamu telah menekan tombol ${item.name}!');
 
-    // Adding a project needs a token, so ask for login first.
-    if (item.name == 'Tambah Proyek') {
+    // Adding data needs a token, so ask for login first.
+    if (item.name == 'Tambah Proyek' || item.name == 'Tambah Pengalaman') {
       final loggedIn = await ensureLoggedIn(context);
       if (!loggedIn || !context.mounted) return;
     }

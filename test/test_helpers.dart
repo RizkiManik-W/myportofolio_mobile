@@ -102,11 +102,13 @@ AuthState authOf(WidgetTester tester) => Provider.of<AuthState>(
 ///
 /// Login works with owner / secret and returns [token]. Every request is
 /// added to [requests] so tests can check what was sent.
-/// [createStatus] is the status code for `POST /api/v1/projects/`.
+/// [createStatus] is the status code for creating a project or an
+/// experience, and [createBody] the error body sent with it.
 Future<http.Response> Function(http.Request) fakeDjango({
   required List<http.Request> requests,
   String token = 'abc123',
   int createStatus = 201,
+  String? createBody,
 }) {
   return (request) async {
     requests.add(request);
@@ -121,10 +123,18 @@ Future<http.Response> Function(http.Request) fakeDjango({
     if (path == '/api/v1/auth/logout/') {
       return http.Response('', 204);
     }
-    if (path == '/api/v1/projects/' && request.method == 'POST') {
-      if (createStatus != 201) return http.Response('{}', createStatus);
+    final isCreate =
+        request.method == 'POST' &&
+        (path == '/api/v1/projects/' || path == '/api/v1/experiences/');
+    if (isCreate) {
+      if (createStatus != 201) {
+        return http.Response(createBody ?? '{}', createStatus);
+      }
       final body = jsonDecode(request.body) as Map<String, dynamic>;
-      return http.Response(jsonEncode({...body, 'id': '99'}), 201);
+      return http.Response(
+        jsonEncode({...body, 'id': '99', 'star_count': 0}),
+        201,
+      );
     }
     return publicData(request);
   };

@@ -54,13 +54,22 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
     if (saved ?? false) await _reload();
   }
 
+  /// Opens the detail page; it pops `true` after deleting the experience.
   Future<void> _openDetail(Experience experience) async {
-    await Navigator.push(
+    final deleted = await Navigator.push<bool>(
       context,
       MaterialPageRoute(
         builder: (context) => ExperienceDetailScreen(experience: experience),
       ),
     );
+    if (!(deleted ?? false) || !mounted) return;
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text('"${experience.title}" sudah dihapus.')),
+      );
+    await _reload();
   }
 
   @override
